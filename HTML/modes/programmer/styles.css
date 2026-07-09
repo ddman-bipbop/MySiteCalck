@@ -1,0 +1,158 @@
+
+.hex-letters-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 70px;
+}
+.hex-letters-column .calc-btn {
+    width: 100%;
+    padding: 0.7rem 0;
+    font-size: 1rem;
+}
+
+.base-switch {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0.8rem;
+    justify-content: center;
+}
+.base-btn {
+    background: #e2e8f0;
+    border: none;
+    padding: 0.25rem 0.8rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+.base-btn.active {
+    background: #2c6e9e;
+    color: white;
+}
+.conversion-preview {
+    background: #f1f5f9;
+    border-radius: 0.8rem;
+    padding: 0.4rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.65rem;
+    font-family: monospace;
+    text-align: center;
+    word-break: break-all;
+}
+.hex-letter {
+    background: #e0e7ff;
+    font-weight: bold;
+    color: #1e3a8a;
+}
+.calc-btn:disabled {
+    background: #d1d5db !important;
+    color: #9ca3af !important;
+    cursor: not-allowed !important;
+    opacity: 0.6;
+    transform: none;
+}
+.calc-btn:disabled:active {
+    transform: none;
+}
+
+/* Программистский режим: сетка 5 колонок */
+#programmerPanel .buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+@media (max-width: 640px) {
+    #programmerPanel .buttons-grid {
+        gap: 5px;
+    }
+    #programmerPanel .calc-btn {
+        font-size: 0.9rem;
+        padding: 0.5rem 0;
+    }
+    .hex-letters-column .calc-btn {
+        width: auto;
+        flex: 1;
+    }
+}
+
+.bitwise-selector {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.bitness-toggle {
+    background: #2c6e9e;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.1s;
+}
+.bitness-toggle:active {
+    transform: scale(0.96);
+}
+
+.bitwise-selector select {
+    background: #e2e8f0;
+    border: 1px solid #94a3b8;
+    border-radius: 1.5rem;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+.bitwise-selector select:focus {
+    border-color: #2c6e9e;
+}
+
+.bitness-switch {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    margin: 0.5rem 0 0.8rem;
+    justify-content: center;
+}
+.bitness-switch span {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #2c3e4e;
+}
+.bitness-btn {
+    background: #e2e8f0;
+    border: none;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.bitness-btn.active {
+    background: #2c6e9e;
+    color: white;
+}
+
+.signed-unsigned-preview {
+    background: #f1f5f9;
+    border-radius: 0.8rem;
+    padding: 0.3rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.65rem;
+    font-family: monospace;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.signed-label, .unsigned-label {
+    font-weight: bold;
+    color: #2c3e4e;
+}

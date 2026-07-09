@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Math Tools | Стандартный и Программистский калькулятор</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="modes/standard/styles.css">
+    <link rel="stylesheet" href="modes/programmer/styles.css">
+</head>
+<body>
+<div class="dashboard">
+    <div class="dashboard-header">
+        <div class="title-section">
+            <h1>🧮 Math Tools</h1>
+            <div class="version">Dashboard · Modular v2.0</div>
+        </div>
+        <div class="mode-switch">
+            <button id="standardModeBtn" class="mode-btn active">📐 Стандартный</button>
+            <button id="programmerModeBtn" class="mode-btn">💻 Программистский</button>
+        </div>
+    </div>
+
+    <!-- Панель стандартного режима -->
+    <div id="standardPanel" class="mode-panel">
+        <div class="two-columns">
+            <div class="calculator-panel">
+                <div class="section-title">📐 Стандартный калькулятор</div>
+                <div class="section-desc">Универсальный инструмент для быстрой арифметики и базовых математических функций.</div>
+                <div class="calc-display">
+                    <div class="expression" id="calcExpression">0</div>
+                </div>
+                <div class="buttons-grid">
+                    <button class="calc-btn action-btn" data-action="clear">AC</button>
+                    <button class="calc-btn" data-input="(">(</button>
+                    <button class="calc-btn" data-input=")">)</button>
+                    <button class="calc-btn operator-btn" data-input="%">%</button>
+                    <button class="calc-btn operator-btn" data-input="/">÷</button>
+                    
+                    <button class="calc-btn" data-input="7">7</button>
+                    <button class="calc-btn" data-input="8">8</button>
+                    <button class="calc-btn" data-input="9">9</button>
+                    <button class="calc-btn operator-btn" data-input="*">×</button>
+                    
+                    <button class="calc-btn" data-input="4">4</button>
+                    <button class="calc-btn" data-input="5">5</button>
+                    <button class="calc-btn" data-input="6">6</button>
+                    <button class="calc-btn operator-btn" data-input="-">−</button>
+                    
+                    <button class="calc-btn" data-input="1">1</button>
+                    <button class="calc-btn" data-input="2">2</button>
+                    <button class="calc-btn" data-input="3">3</button>
+                    <button class="calc-btn operator-btn" data-input="+">+</button>
+                    
+                    <button class="calc-btn zero-btn" data-input="0">0</button>
+                    <button class="calc-btn" data-input=".">.</button>
+                    <button class="calc-btn equals-btn" id="equalsBtn">=</button>
+                    <div></div>
+                </div>
+                <div class="quick-clear-note" style="margin-top: 1rem; background: none; text-align: left; font-size: 0.7rem;">
+                    ⚡ Поддержка скобок, процентов (например, 50% → 0.5)
+                </div>
+            </div>
+            <div class="history-panel">
+                <div class="section-title">📋 История сессии</div>
+                <div class="section-desc">Запись текущей сессии</div>
+                <div class="history-header">
+                    <span class="history-count" id="historyCount">4 записей</span>
+                    <span style="font-size: 0.7rem; color:#5f6f80;">последние действия</span>
+                </div>
+                <div class="history-list" id="historyList"></div>
+                <div class="quick-clear-note" style="background:#fff0ea;">
+                    🧹 Быстрый сбор — Очистите текущую сессию для новых расчетов
+                </div>
+                <button class="clear-session-btn" id="clearAllHistoryBtn">🧽 Очистить все</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Панель программистского режима -->
+    <div id="programmerPanel" class="mode-panel" style="display: none;">
+        <div class="two-columns">
+            <div class="calculator-panel">
+                <div class="section-title">💻 Программистский калькулятор</div>
+                <div class="section-desc">Вычисления в системах счисления: DEC, HEX, BIN, OCT.</div>
+
+                <div class="base-switch">
+                    <button class="base-btn active" data-base="dec">DEC</button>
+                    <button class="base-btn" data-base="hex">HEX</button>
+                    <button class="base-btn" data-base="bin">BIN</button>
+                    <button class="base-btn" data-base="oct">OCT</button>
+                </div>
+
+                <div class="calc-display programmer-display">
+                    <div class="expression" id="progExpression">0</div>
+                </div>
+
+                <div class="conversion-preview" id="conversionPreview">
+                    DEC: <span id="previewDec">0</span> &nbsp;|&nbsp;
+                    HEX: <span id="previewHex">0</span> &nbsp;|&nbsp;
+                    BIN: <span id="previewBin">0</span> &nbsp;|&nbsp;
+                    OCT: <span id="previewOct">0</span>
+                </div>
+
+                <div class="signed-unsigned-preview">
+                    <span class="signed-label">📊 signed:</span> <span id="signedValue">0</span>
+                    <span class="unsigned-label">unsigned:</span> <span id="unsignedValue">0</span>
+                </div>
+
+                <!-- Выпадающий список побитовых операций и кнопка битности -->
+                <div class="bitwise-selector">
+                    <select id="bitwiseOpSelect">
+                        <option value="" disabled selected>⚙️ Побитовые</option>
+                        <option value="&">&amp; (AND)</option>
+                        <option value="|">| (OR)</option>
+                        <option value="^">^ (XOR)</option>
+                        <option value="~">~ (NOT)</option>
+                    </select>
+                    <button id="bitnessToggleBtn" class="bitness-toggle">QWORD</button>
+                </div>
+
+                <!-- Сетка кнопок 5x7 (35 ячеек) -->
+                <div class="buttons-grid">
+                    <!-- Строка 1 -->
+                    <button class="calc-btn" data-prog="A">A</button>
+                    <button class="calc-btn operator-btn" data-prog="<<">&lt;&lt;</button>
+                    <button class="calc-btn operator-btn" data-prog=">>">&gt;&gt;</button>
+                    <button class="calc-btn action-btn" data-prog="CE">CE</button>
+                    <button class="calc-btn action-btn" id="progClear">AC</button>
+                                               
+                    <!-- Строка 2 -->
+                    <button class="calc-btn" data-prog="B">B</button>
+                    <button class="calc-btn" data-prog="(">(</button>
+                    <button class="calc-btn" data-prog=")">)</button>
+                    <button class="calc-btn operator-btn" data-prog="%">MOD</button>
+                    <button class="calc-btn operator-btn" data-prog="/">/</button>
+
+                    
+                    <!-- Строка 3 -->
+                    <button class="calc-btn" data-prog="C">C</button>
+                    <button class="calc-btn" data-prog="7">7</button>
+                    <button class="calc-btn" data-prog="8">8</button>
+                    <button class="calc-btn" data-prog="9">9</button>
+                    <button class="calc-btn operator-btn" data-prog="*">*</button>
+
+                    <!-- Строка 4 -->
+                    <button class="calc-btn" data-prog="D">D</button>
+                    <button class="calc-btn" data-prog="4">4</button>
+                    <button class="calc-btn" data-prog="5">5</button>
+                    <button class="calc-btn" data-prog="6">6</button>
+                    <button class="calc-btn operator-btn" data-prog="-">-</button>
+
+                    <!-- Строка 5 -->
+                    <button class="calc-btn" data-prog="E">E</button>
+                    <button class="calc-btn" data-prog="1">1</button>
+                    <button class="calc-btn" data-prog="2">2</button>
+                    <button class="calc-btn" data-prog="3">3</button>
+                    <button class="calc-btn operator-btn" data-prog="+">+</button>
+                    
+                    <!-- Строка 6 -->   
+                    <button class="calc-btn" data-prog="F">F</button>
+                    <div></div>  <!-- пустая -->
+                    <button class="calc-btn" data-prog="0">0</button>
+                    <div></div>  <!-- пустая -->
+                    <button class="calc-btn equals-btn" id="progEquals">=</button>
+                </div>
+
+                <div class="quick-clear-note" style="margin-top: 1rem;">
+                    🧮 Поддерживаются целые числа. Кнопки A-F работают только в HEX режиме.
+                </div>
+            </div>
+            <div class="history-panel">
+                <div class="section-title">📋 История сессии (программист)</div>
+                <div class="section-desc">Запись вычислений в выбранной системе</div>
+                <div class="history-header">
+                    <span class="history-count" id="progHistoryCount">0 записей</span>
+                    <span style="font-size: 0.7rem; color:#5f6f80;">последние действия</span>
+                </div>
+                <div class="history-list" id="progHistoryList"></div>
+                <div class="quick-clear-note" style="background:#fff0ea;">
+                    🧹 Быстрый сбор — Очистите текущую сессию для новых расчетов
+                </div>
+                <button class="clear-session-btn" id="clearProgHistoryBtn">🧽 Очистить историю</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>Math Tools · Стандартный / Программистский режим</footer>
+</div>
+
+<script type="module" src="core/main.js"></script>
+</body>
+</html>
